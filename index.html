@@ -221,16 +221,28 @@ footer a{color:var(--soft)}
     kodLink = "https://t.me/" + BOT + "?start=i_" + (ci || cw);
     link = "https://t.me/" + BOT + "?start=i_" + (cw || ci);
   }
+  // Ссылка «на сайт» из кабинета (?l=код, 02.12.2026): одна на обе кнопки. Колесо —
+  // подарок с сайта, аромакод — расчёт; человек в обоих случаях закреплён за ссылкой.
+  var cl = (q.get("l") || "").trim().toLowerCase();
+  try {
+    if (CODE.test(cl)) store && store.setItem("l", cl); else cl = (store && store.getItem("l")) || "";
+  } catch (e) {}
+  if (!CODE.test(cl)) cl = "";
+  if (cl) {
+    ci = cw = "";
+    link = "https://t.me/" + BOT + "?start=i_" + cl;
+    kodLink = "https://t.me/" + BOT + "?start=ik_" + cl;
+  }
   document.getElementById("take").href = link;
   document.getElementById("kod").href = kodLink;
   // Страница регистрации в dōTERRA (требование compliance, 25.11.2026): своя у каждого
   // консультанта, по номеру её не построить, поэтому показываем только у руководителя.
-  if (k === DEFAULT && !ci && !cw) document.getElementById("reg").hidden = false;
+  if (k === DEFAULT && !ci && !cw && !cl) document.getElementById("reg").hidden = false;
   else {
     // У остальных консультантов адрес страницы знает бот (кабинет → «Мой сайт dōTERRA»).
     // Спрашиваем только имя страницы; не ответил или не указано — строки просто нет.
     try {
-      fetch("https://client-bot-production-2caa56ba.up.railway.app/m?" + (ci || cw ? "i=" + (cw || ci) : "k=" + k))
+      fetch("https://client-bot-production-2caa56ba.up.railway.app/m?" + (cl || ci || cw ? "i=" + (cl || cw || ci) : "k=" + k))
         .then(function (r) { return r.json(); })
         .then(function (d) {
           var m = String((d && d.m) || "");
@@ -256,12 +268,26 @@ footer a{color:var(--soft)}
         if (sent[e]) return;
         sent[e] = 1;
       }
-      new Image().src = COUNTER + "?e=" + e + "&k=" + k + (s ? "&s=" + s : "") + "&t=" + Date.now();
+      new Image().src = COUNTER + "?e=" + e + "&k=" + k + (s ? "&s=" + s : "")
+        + (cl ? "&i=" + cl : "") + "&t=" + Date.now();
     } catch (err) {}
   }
   hit("v", true);
   document.getElementById("take").addEventListener("click", function () { hit("t", true); });
   document.getElementById("kod").addEventListener("click", function () { hit("k", true); });
+
+  // Докуда долистали: середина страницы и её конец, по одному разу. Прокрутку, которую
+  // делает сама страница (к подарку после колеса), не считаем.
+  var auto = false;
+  function depth() {
+    if (auto) return;
+    var d = document.documentElement, full = d.scrollHeight, view = window.innerHeight;
+    if (full <= view * 1.15) return;                  // всё и так на одном экране
+    var seen = (window.pageYOffset || d.scrollTop || 0) + view;
+    if (seen >= full * 0.5) hit("m", true);
+    if (seen >= full - 40) hit("b", true);
+  }
+  window.addEventListener("scroll", depth, { passive: true });
 
   var wheel = document.getElementById("wheel"), video = document.getElementById("spin"),
       go = document.getElementById("go"), hint = document.getElementById("hint"),
@@ -277,7 +303,9 @@ footer a{color:var(--soft)}
     hint.textContent = "Подарок за первое вращение уже твой";
     prize.classList.add("show");
     setTimeout(function () {
+      auto = true;
       prize.scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(function () { auto = false; }, 1500);
     }, 250);
   }
 
