@@ -164,16 +164,6 @@ footer a{color:var(--soft)}
       <li class="glass"><img class="pic" src="assets/vnutri-hranitelnitsa.jpg" alt="" width="64" height="64" loading="lazy"><div><b>Свой домик и хранительница</b><span>Всё, что ты собираешь, остаётся с тобой.</span></div></li>
       <li class="glass"><img class="pic" src="assets/vnutri-biblioteka.jpg" alt="" width="64" height="64" loading="lazy"><div><b>Домашняя библиотека</b><span>Короткие материалы о маслах, всегда под рукой.</span></div></li>
     </ul>
-
-    <div class="kod glass">
-      <div class="orb" aria-hidden="true"><img src="assets/flakon.png" alt="" width="30" height="56"></div>
-      <span class="tag">По дате рождения</span>
-      <h2>Твой аромакод 2027</h2>
-      <p>Личная смесь эфирных масел на год. Бот рассчитает её за минуту, нужна только дата рождения.</p>
-      <div class="cta">
-        <a class="btn gold" id="kod" href="https://t.me/EfirnyGorodokBot?start=kod_9721645" rel="noopener">Рассчитать аромакод</a>
-      </div>
-    </div>
   </section>
 
 
@@ -234,7 +224,7 @@ footer a{color:var(--soft)}
     kodLink = "https://t.me/" + BOT + "?start=ik_" + cl;
   }
   document.getElementById("take").href = link;
-  document.getElementById("kod").href = kodLink;
+  var kodEl = document.getElementById("kod"); if (kodEl) kodEl.href = kodLink;
   // Страница регистрации в dōTERRA (требование compliance, 25.11.2026): своя у каждого
   // консультанта, по номеру её не построить, поэтому показываем только у руководителя.
   if (k === DEFAULT && !ci && !cw && !cl) document.getElementById("reg").hidden = false;
@@ -274,7 +264,7 @@ footer a{color:var(--soft)}
   }
   hit("v", true);
   document.getElementById("take").addEventListener("click", function () { hit("t", true); });
-  document.getElementById("kod").addEventListener("click", function () { hit("k", true); });
+  if (kodEl) kodEl.addEventListener("click", function () { hit("k", true); });
 
   // Докуда долистали: середина страницы и её конец, по одному разу. Прокрутку, которую
   // делает сама страница (к подарку после колеса), не считаем.
