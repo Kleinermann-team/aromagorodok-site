@@ -46,12 +46,14 @@ main,footer{position:relative;z-index:1}
   -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 78%,transparent 100%);
   transform-origin:50% 0;animation:tide 9s ease-in-out infinite}
 @keyframes tide{0%,100%{transform:translateY(-6px) scale(1.01)}50%{transform:translateY(6px) scale(1.035)}}
-.hero::after{content:"";position:absolute;left:0;right:0;top:0;height:46%;z-index:1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(14,70,84,.38) 0%,rgba(14,70,84,.22) 55%,rgba(14,70,84,0) 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;top:0;height:58%;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(9,56,70,.66) 0%,rgba(9,56,70,.5) 45%,rgba(9,56,70,.22) 78%,rgba(9,56,70,0) 100%)}
 .hero .wrap{position:relative;z-index:2}
-.hero .brand{color:#fff;text-shadow:0 1px 10px rgba(20,70,80,.6)}
-.hero h1{color:#fff;text-shadow:0 2px 16px rgba(16,66,78,.55)}
-.hero .lead{color:#fff;font-weight:500;text-shadow:0 1px 10px rgba(16,66,78,.75),0 0 2px rgba(16,66,78,.5)}
+.hero .brand{color:#fff;text-shadow:0 1px 6px rgba(6,44,56,.9)}
+.hero h1{color:#fff;text-shadow:0 2px 14px rgba(6,44,56,.75),0 0 2px rgba(6,44,56,.5)}
+.hero .lead{color:#fff;font-weight:500;text-shadow:0 1px 3px rgba(6,44,56,.9);
+  background:rgba(8,54,68,.46);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+  border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:12px 16px;margin-top:14px}
 .hero .hint{color:var(--ink);background:rgba(253,246,238,.72);display:inline-block;padding:6px 14px;border-radius:999px;margin-top:12px}
 .glints{position:absolute;left:0;right:0;top:0;height:34%;z-index:1;pointer-events:none}
 .sea{position:absolute;left:0;right:0;bottom:0;height:120px;z-index:1;pointer-events:none}
@@ -135,6 +137,15 @@ footer a{color:rgba(240,232,252,.82)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}
   .btn.pulse,.hero::before,.sea svg,.spark,.card,.bat::after{animation:none!important}
   .rise{opacity:1;transform:none;transition:none}}
+.hero .lead.under{background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;margin-top:14px;
+  color:var(--ink);font-weight:400;text-shadow:0 0 10px rgba(253,246,238,.95),0 0 3px rgba(253,246,238,.9)}
+.hero::after{height:34%;background:linear-gradient(180deg,rgba(9,56,70,.6) 0%,rgba(9,56,70,.4) 55%,rgba(9,56,70,0) 100%)}
+.hero .card{margin-top:22px}
+.gift{text-align:center}
+.gift img{display:block;width:min(78%,300px);height:auto;margin:18px auto 0;border-radius:26px;
+  box-shadow:0 18px 40px rgba(120,70,60,.32),0 0 0 6px rgba(255,255,255,.7)}
+.gift p{margin-top:16px;color:var(--ink);background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:20px;padding:14px 16px;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 </style>
 </head>
 <body>
@@ -146,8 +157,8 @@ footer a{color:rgba(240,232,252,.82)}
     <div class="wrap">
       <div class="brand">Эфирный городок · программа «Отдохни»</div>
       <h1>Отпуск без отъезда</h1>
-      <p class="lead">Семь дней ты живёшь обычную жизнь: дела, дети, работа. Но каждый день в ней есть 15–30 минут отпуска, которые принадлежат только тебе.</p>
       <img class="card" src="assets/otd-3.webp" alt="Открытка третьего дня: море на рассвете и следы на песке" width="900" height="575">
+      <p class="lead under">Семь дней ты живёшь обычную жизнь: дела, дети, работа. Но каждый день в ней есть 15–30 минут отпуска, которые принадлежат только тебе.</p>
       <div class="cta">
         <a class="btn pulse go" href="https://t.me/EfirnyGorodokBot?start=otd_9721645" rel="noopener">Начать отпуск</a>
       </div>
@@ -189,6 +200,12 @@ footer a{color:rgba(240,232,252,.82)}
       <li class="rise"><i>💌</i><div><b>На память</b><span>В конце — «Альбом отпуска» с твоими открытками и записями и письмо себе через 30 дней.</span></div></li>
     </ul>
     <p class="note rise">Ароматы — по желанию: программу можно пройти и без них. Рядом будет куратор, живой человек, которому можно написать.</p>
+  </section>
+
+  <section class="wrap gift rise">
+    <h2>В конце пути — подарок</h2>
+    <img src="assets/otd-hranitelnitsa.jpg" alt="Хранительница южного берега в коралловом платье и соломенной шляпе у моря" width="640" height="954" loading="lazy">
+    <p>В городке у тебя будет своя хранительница. Когда пройдёшь все семь дней, она получит отпускной образ: «Хранительница южного берега».</p>
   </section>
 
   <div class="last">
