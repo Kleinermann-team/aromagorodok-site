@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отдохни — отпуск без отъезда · Эфирный городок</title>
+<meta name="description" content="Семь дней отпуска посреди обычной жизни: 15–30 минут в день только для тебя. Бесплатно, в Телеграме.">
+<meta property="og:title" content="Отдохни — отпуск без отъезда">
+<meta property="og:description" content="Семь дней, по 15–30 минут в день только для тебя. Бесплатно, в Телеграме.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aromagorodok.com/otdohni.html">
+<meta property="og:image" content="https://aromagorodok.com/assets/otd-prevyu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4b8e99">
+<link rel="preload" as="image" href="assets/otd-more.jpg">
+<link rel="preload" as="image" href="assets/otd-3.webp">
+<style>
+@font-face{font-family:"Cormorant";font-weight:500;font-display:swap;
+  src:url(fonts/cormorant-garamond-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:"Cormorant";font-weight:500;font-display:swap;
+  src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2014,U+00AB,U+00BB,U+014D}
+:root{--paper:#fdf6ee;--ink:#3a2a4a;--soft:#6d5c7a;--coral:#e0785a;--coral-d:#c9603f;--peach:#fbe3d3;
+  --lav:#e9def5;--line:rgba(58,42,74,.14);--plum:#2a1b45}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{margin:0;color:var(--ink);background:var(--paper);
+  font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+h1,h2{font-family:"Cormorant",Georgia,"Times New Roman",serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:44px}
+h2{font-size:31px;text-align:center}
+p{margin:0}
+/* первый экран: небо на рассвете, открытка, кнопка */
+/* нарисованный песок под всей страницей: стоит на месте, текст идёт поверх */
+.sand{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;
+  background:#f7e6d6 url(assets/otd-pesok.jpg) center/cover no-repeat}
+.sand::after{content:"";position:absolute;inset:0;background:rgba(253,246,238,.28)}
+main,footer{position:relative;z-index:1}
+/* первый экран: нарисованная волна накатывает на песок */
+.hero{position:relative;overflow:hidden;text-align:center;padding:22px 0 54px}
+.hero::before{content:"";position:absolute;inset:-12px -12px 0;z-index:0;
+  background:url(assets/otd-more.jpg) center top/cover no-repeat;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 78%,transparent 100%);
+  transform-origin:50% 0;animation:tide 9s ease-in-out infinite}
+@keyframes tide{0%,100%{transform:translateY(-6px) scale(1.01)}50%{transform:translateY(6px) scale(1.035)}}
+.hero::after{content:"";position:absolute;left:0;right:0;top:0;height:46%;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(14,70,84,.38) 0%,rgba(14,70,84,.22) 55%,rgba(14,70,84,0) 100%)}
+.hero .wrap{position:relative;z-index:2}
+.hero .brand{color:#fff;text-shadow:0 1px 10px rgba(20,70,80,.6)}
+.hero h1{color:#fff;text-shadow:0 2px 16px rgba(16,66,78,.55)}
+.hero .lead{color:#fff;font-weight:500;text-shadow:0 1px 10px rgba(16,66,78,.75),0 0 2px rgba(16,66,78,.5)}
+.hero .hint{color:var(--ink);background:rgba(253,246,238,.72);display:inline-block;padding:6px 14px;border-radius:999px;margin-top:12px}
+.glints{position:absolute;left:0;right:0;top:0;height:34%;z-index:1;pointer-events:none}
+.sea{position:absolute;left:0;right:0;bottom:0;height:120px;z-index:1;pointer-events:none}
+.sea svg{position:absolute;left:0;bottom:0;width:200%;height:100%;animation:wave linear infinite}
+.sea svg:nth-child(1){animation-duration:19s;opacity:.55}
+.sea svg:nth-child(2){animation-duration:13s;animation-direction:reverse;opacity:.7;bottom:-8px}
+.sea svg:nth-child(3){animation-duration:9s;bottom:-14px}
+@keyframes wave{to{transform:translateX(-50%)}}
+.spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(255,255,255,.9);
+  opacity:0;animation:twinkle 3.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.95;transform:scale(1)}}
+.brand{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--coral-d);margin-bottom:8px}
+.lead{margin:10px auto 0;max-width:440px;font-size:17px;line-height:1.45;color:var(--ink)}
+.card{display:block;width:min(100%,430px,calc((100svh - 330px) * 1.56));min-width:230px;height:auto;margin:16px auto 0;
+  filter:drop-shadow(0 16px 22px rgba(120,70,60,.28));transform:translate(var(--cx,0),var(--cy,0)) rotate(-2deg);
+  animation:sway 6.5s ease-in-out infinite}
+@keyframes sway{0%,100%{rotate:0deg;translate:0 0}50%{rotate:1.2deg;translate:0 -6px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;border:0;border-radius:999px;
+  background:linear-gradient(180deg,#ee8d6e,var(--coral-d));color:#fff;text-decoration:none;cursor:pointer;
+  font:600 18px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  box-shadow:0 10px 22px rgba(201,96,63,.34);transition:transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn.pulse{animation:glow 2.8s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 10px 22px rgba(201,96,63,.34),0 0 0 0 rgba(224,120,90,.45)}
+  55%{box-shadow:0 10px 22px rgba(201,96,63,.34),0 0 0 14px rgba(224,120,90,0)}}
+.cta{margin:20px 0 0;text-align:center}
+.hint{font-size:14px;color:var(--soft);margin-top:10px;text-align:center}
+section{padding:40px 0 0}
+.quotes{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.quotes li{font-family:"Cormorant",Georgia,serif;font-size:23px;line-height:1.2;text-align:center;
+  padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.78);border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:color 1s ease .9s,opacity 1s ease .9s}
+/* мысли, которые остаются дома: зачёркиваются одна за другой */
+.quotes span{background:linear-gradient(var(--coral),var(--coral)) no-repeat 0 58%/0% 2px;transition:background-size 1.1s ease}
+.quotes li.out span{background-size:100% 2px}
+.quotes li.out{color:#a596ae}
+.quotes li:nth-child(2) span{transition-delay:.5s}.quotes li:nth-child(2){transition-delay:1.4s}
+.quotes li:nth-child(3) span{transition-delay:1s}.quotes li:nth-child(3){transition-delay:1.9s}
+.left{margin-top:14px;text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--coral-d);
+  opacity:0;transition:opacity 1s ease 2.4s}
+.left.on{opacity:1}
+/* блоки мягко поднимаются, когда до них долистали */
+.rise{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+.rise.in{opacity:1;transform:none}
+.after{margin-top:16px;text-align:center;color:var(--soft)}
+/* маршрут: семь открыток в ряд, листаются пальцем */
+.route{padding-top:44px}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 20px 16px;margin:0;
+  list-style:none;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip li{flex:none;width:72%;max-width:300px;scroll-snap-align:center;text-align:center}
+.strip img{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 12px rgba(120,70,60,.22))}
+.strip li:nth-child(odd) img{transform:rotate(-1.5deg)}
+.strip li:nth-child(even) img{transform:rotate(1.5deg)}
+.strip small{display:block;margin-top:12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--coral-d)}
+.strip b{display:block;font-family:"Cormorant",Georgia,serif;font-weight:500;font-size:24px;line-height:1.15}
+.swipe{font-size:13px;color:var(--soft);text-align:center;letter-spacing:.04em;margin-bottom:8px}
+.how{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+.how li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.78);
+  border:1px solid var(--line);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.how li:nth-child(2){transition-delay:.12s}.how li:nth-child(3){transition-delay:.24s}.how li:nth-child(4){transition-delay:.36s}
+/* батарейка, которая набирает заряд */
+.bat{position:relative;width:16px;height:26px;border:2px solid var(--ink);border-radius:4px;display:block}
+.bat::before{content:"";position:absolute;left:3px;right:3px;top:-6px;height:3px;border-radius:2px 2px 0 0;background:var(--ink)}
+.bat::after{content:"";position:absolute;left:2px;right:2px;bottom:2px;height:18px;border-radius:1px;transform-origin:bottom;
+  background:linear-gradient(0deg,#e0785a,#f2b36b 55%,#8fcf8a);animation:charge 4.5s ease-in-out infinite}
+@keyframes charge{0%,10%{transform:scaleY(.12)}70%,100%{transform:scaleY(1)}}
+.how i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--peach);display:flex;align-items:center;
+  justify-content:center;font-style:normal;font-size:22px}
+.how b{display:block;font-weight:600}
+.how span{color:var(--soft);font-size:16px}
+.note{margin-top:16px;padding:14px 16px;border-radius:18px;background:var(--lav);font-size:16px;text-align:center}
+.last{position:relative;overflow:hidden;margin-top:44px;padding:52px 0 96px;text-align:center;
+}
+.last .wrap{position:relative;z-index:2}
+.last p{color:var(--soft);margin-top:10px}
+
+footer{background:var(--plum);color:rgba(240,232,252,.82);padding:30px 0 40px;text-align:center;font-size:14px}
+footer a{color:rgba(240,232,252,.82)}
+@media (min-width:700px){h1{font-size:54px}h2{font-size:34px}.strip{justify-content:flex-start;max-width:1100px;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+  .btn.pulse,.hero::before,.sea svg,.spark,.card,.bat::after{animation:none!important}
+  .rise{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="sand" aria-hidden="true"></div>
+<main>
+
+  <div class="hero" id="hero">
+    <div class="glints" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="brand">Эфирный городок · программа «Отдохни»</div>
+      <h1>Отпуск без отъезда</h1>
+      <p class="lead">Семь дней ты живёшь обычную жизнь: дела, дети, работа. Но каждый день в ней есть 15–30 минут отпуска, которые принадлежат только тебе.</p>
+      <img class="card" src="assets/otd-3.webp" alt="Открытка третьего дня: море на рассвете и следы на песке" width="900" height="575">
+      <div class="cta">
+        <a class="btn pulse go" href="https://t.me/EfirnyGorodokBot?start=otd_9721645" rel="noopener">Начать отпуск</a>
+      </div>
+      <p class="hint">Бесплатно. Проходит в Телеграме, в боте «Эфирный городок».</p>
+    </div>
+  </div>
+
+  <section class="wrap rise">
+    <h2>Знакомо?</h2>
+    <ul class="quotes" id="quotes">
+      <li><span>«Сначала дела, потом отдых»</span></li>
+      <li><span>«Отдохну, когда всё сделаю»</span></li>
+      <li><span>«Если я остановлюсь, всё развалится»</span></li>
+    </ul>
+    <p class="left" id="left">остаются дома</p>
+    <p class="after">С такими мыслями не отдыхается даже в настоящем отпуске. Поэтому первый день начинается не с чемодана, а с них.</p>
+  </section>
+
+  <section class="route rise">
+    <div class="wrap"><h2>Маршрут на семь дней</h2></div>
+    <ul class="strip" id="strip">
+      <li><img src="assets/otd-1.webp" alt="" width="560" height="362" loading="lazy"><small>День 1</small><b>Сборы</b></li>
+      <li><img src="assets/otd-2.webp" alt="" width="560" height="349" loading="lazy"><small>День 2</small><b>Дорога</b></li>
+      <li><img src="assets/otd-3.webp" alt="" width="900" height="575" loading="lazy"><small>День 3</small><b>Море</b></li>
+      <li><img src="assets/otd-4.webp" alt="" width="560" height="362" loading="lazy"><small>День 4</small><b>Лёгкий чемодан</b></li>
+      <li><img src="assets/otd-5.webp" alt="" width="560" height="364" loading="lazy"><small>День 5</small><b>Экскурсия</b></li>
+      <li><img src="assets/otd-6.webp" alt="" width="560" height="358" loading="lazy"><small>День 6</small><b>Горы</b></li>
+      <li><img src="assets/otd-7.webp" alt="" width="560" height="387" loading="lazy"><small>День 7</small><b>Возвращение домой</b></li>
+    </ul>
+    <p class="swipe">Листай открытки в сторону</p>
+  </section>
+
+  <section class="wrap">
+    <h2 class="rise">Как проходит день</h2>
+    <ul class="how">
+      <li class="rise"><i><span class="bat"></span></i><div><b>Утром — батарейка</b><span>Одним нажатием отмечаешь, сколько сегодня заряда. В конце недели увидишь, как он менялся.</span></div></li>
+      <li class="rise"><i>🏖</i><div><b>День отпуска</b><span>Открытка, одно небольшое задание и аромат дня.</span></div></li>
+      <li class="rise"><i>📔</i><div><b>Личный дневник</b><span>Вопрос дня можно записать прямо в боте. Записи видишь только ты.</span></div></li>
+      <li class="rise"><i>💌</i><div><b>На память</b><span>В конце — «Альбом отпуска» с твоими открытками и записями и письмо себе через 30 дней.</span></div></li>
+    </ul>
+    <p class="note rise">Ароматы — по желанию: программу можно пройти и без них. Рядом будет куратор, живой человек, которому можно написать.</p>
+  </section>
+
+  <div class="last">
+    <div class="sea" aria-hidden="true">
+      <svg viewBox="0 0 2400 120" preserveAspectRatio="none" style="opacity:1;bottom:-2px;animation-duration:14s"><path fill="#2a1b45" d="M0 84 Q75 62 150 84 T300 84 T450 84 T600 84 T750 84 T900 84 T1050 84 T1200 84 T1350 84 T1500 84 T1650 84 T1800 84 T1950 84 T2100 84 T2250 84 T2400 84 V120 H0Z"/></svg>
+    </div>
+    <div class="wrap rise">
+    <h2>Отпуск начинается завтра утром</h2>
+    <p>Сегодня бот познакомится с тобой и спросит, в каком ты часовом поясе.</p>
+    <div class="cta">
+      <a class="btn go" href="https://t.me/EfirnyGorodokBot?start=otd_9721645" rel="noopener">Начать отпуск</a>
+    </div>
+    <p class="hint">Откроется Телеграм. Отказаться можно в любой день.</p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/wellness-botschafterin.png" alt="dōTERRA · Unabhängige Wellness-Botschafterin" width="230" height="77" style="display:block;margin:0 auto 18px;max-width:62%;height:auto;opacity:.95">
+    <p>Авторский проект независимого консультанта dōTERRA. Не является официальным сайтом компании.</p>
+    <p id="reg" style="margin-top:8px" hidden>Зарегистрироваться и заказывать напрямую в dōTERRA можно здесь: <a href="https://www.mydoterra.com/katharinakleinermann" rel="noopener">mydoterra.com/katharinakleinermann</a></p>
+    <p style="margin-top:8px"><a href="./">Эфирный городок</a> · <a href="impressum.html" id="imp">Impressum</a> · <a href="datenschutz.html" id="dsg">Datenschutz</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var BOT = "EfirnyGorodokBot", DEFAULT = "9721645", PROGRAM = "otd";
+  var q = new URLSearchParams(location.search);
+  // Номер куратора (?k=123456), иначе руководитель.
+  var k = (q.get("k") || "").trim();
+  if (!/^\d{4,12}$/.test(k)) k = DEFAULT;
+  // Именная ссылка из кабинета (?l=код, для рекламы): свой куратор и свой счётчик.
+  var cl = (q.get("l") || "").trim().toLowerCase();
+  if (!/^[a-z0-9]{4,12}$/.test(cl)) cl = "";
+  var link = "https://t.me/" + BOT + "?start=" + (cl ? "i_" + cl : PROGRAM + "_" + k);
+
+  // Анонимный счётчик шагов: только число. Ничего не пишем и не читаем на устройстве.
+  var COUNTER = "https://client-bot-production-2caa56ba.up.railway.app/h";
+  var sent = {};
+  function hit(e) {
+    try {
+      if (sent[e]) return;
+      sent[e] = 1;
+      new Image().src = COUNTER + "?e=" + e + "&k=" + k + (cl ? "&i=" + cl : "&s=otd") + "&t=" + Date.now();
+    } catch (err) {}
+  }
+  hit("v");
+  var btns = document.querySelectorAll("a.go");
+  for (var n = 0; n < btns.length; n++) {
+    btns[n].href = link;
+    btns[n].addEventListener("click", function () { hit("t"); });
+  }
+  function depth() {
+    var d = document.documentElement, full = d.scrollHeight, view = window.innerHeight;
+    var seen = (window.pageYOffset || d.scrollTop || 0) + view;
+    if (seen >= full * 0.5) hit("m");
+    if (seen >= full - 40) hit("b");
+  }
+  window.addEventListener("scroll", depth, { passive: true });
+
+  // Красота: блики на воде, появление блоков, зачёркнутые мысли, лёгкий параллакс.
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var seas = document.querySelectorAll(".glints");
+  for (var a = 0; a < seas.length && !calm; a++) {
+    for (var b = 0; b < 9; b++) {
+      var sp = document.createElement("span");
+      sp.className = "spark";
+      sp.style.left = (6 + ((b * 37 + a * 19) % 88)) + "%";
+      sp.style.top = (8 + ((b * 23) % 80)) + "%";
+      sp.style.animationDelay = (-(b * 0.7 + a)).toFixed(1) + "s";
+      seas[a].appendChild(sp);
+    }
+  }
+  var rises = document.querySelectorAll(".rise"), quotes = document.getElementById("quotes");
+  function strike() {
+    var li = quotes.querySelectorAll("li");
+    for (var n = 0; n < li.length; n++) li[n].classList.add("out");
+    document.getElementById("left").classList.add("on");
+  }
+  if (calm || !("IntersectionObserver" in window)) {
+    for (var r = 0; r < rises.length; r++) rises[r].classList.add("in");
+    strike();
+  } else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add("in");
+        if (en.target.contains(quotes)) setTimeout(strike, 900);
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.18 });
+    for (var r2 = 0; r2 < rises.length; r2++) io.observe(rises[r2]);
+  }
+  if (!calm) {
+    var root = document.documentElement, hero = document.getElementById("hero");
+    function lean(e) {
+      var pt = e.touches ? e.touches[0] : e;
+      var dx = pt.clientX / window.innerWidth - 0.5, dy = pt.clientY / window.innerHeight - 0.5;
+      root.style.setProperty("--cx", (dx * 10).toFixed(1) + "px");
+      root.style.setProperty("--cy", (dy * 8).toFixed(1) + "px");
+    }
+    hero.addEventListener("pointermove", lean, { passive: true });
+    hero.addEventListener("touchmove", lean, { passive: true });
+  }
+
+  // Страница регистрации в dōTERRA: у руководителя своя, у остальных адрес знает бот.
+  var reg = document.getElementById("reg");
+  if (k === DEFAULT && !cl) reg.hidden = false;
+  else {
+    try {
+      fetch("https://client-bot-production-2caa56ba.up.railway.app/m?" + (cl ? "i=" + cl : "k=" + k))
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var m = String((d && d.m) || "");
+          if (!/^[a-z0-9][a-z0-9_-]{2,39}$/.test(m)) return;
+          var a = reg.querySelector("a");
+          a.href = "https://office.doterra.com/" + m;
+          a.textContent = "office.doterra.com/" + m;
+          reg.hidden = false;
+        }).catch(function () {});
+    } catch (e) {}
+  }
+  if (k !== DEFAULT) ["imp", "dsg"].forEach(function (id) { document.getElementById(id).href += "?k=" + k; });
+})();
+</script>
+</body>
+</html>
