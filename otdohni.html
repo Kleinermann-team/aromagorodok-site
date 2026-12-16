@@ -244,6 +244,12 @@ footer a{color:rgba(240,232,252,.82)}
   var cl = (q.get("l") || "").trim().toLowerCase();
   if (!/^[a-z0-9]{4,12}$/.test(cl)) cl = "";
   var link = "https://t.me/" + BOT + "?start=" + (cl ? "i_" + cl : PROGRAM + "_" + k);
+  // Часовой пояс, который стоит в устройстве (не геолокация): бот начнёт программу сразу,
+  // без вопросов об имени, регионе и времени. Поправить можно в боте: /edit_profile.
+  try {
+    var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    if (/^[A-Za-z]+(\/[A-Za-z_]+){1,2}$/.test(tz) && tz.length <= 40) link += "--" + tz.replace(/\//g, "-");
+  } catch (e) {}
 
   // Анонимный счётчик шагов: только число. Ничего не пишем и не читаем на устройстве.
   var COUNTER = "https://client-bot-production-2caa56ba.up.railway.app/h";
